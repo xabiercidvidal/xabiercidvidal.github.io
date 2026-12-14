@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xabier Cid Vidal</title>
+<meta name="description" content="Xabier Cid Vidal, experimental particle physicist. Associate Professor at the Universidade de Santiago de Compostela and member of IGFAE.">
+<meta property="og:title" content="Xabier Cid Vidal">
+<meta property="og:description" content="Experimental particle physicist. Associate Professor at the Universidade de Santiago de Compostela and member of IGFAE.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a classic one-page academic homepage. Navy top bar, a full-width seaside hero
+   whose sea washes into navy behind the name, slanted cuts between bands, flat colour blocks
+   below. Single light theme by choice, no rounded corners. */
+:root {
+  --ink: #22303a;
+  --muted: #5a6872;
+  --paper: #ffffff;
+  --dark: #16324a;
+  --darker: #10263a;
+  --sand: #efe5d1;
+  --blue: #1d4e6b;
+  --t1: #1d4e6b;
+  --t2: #1f6f86;
+  --t3: #2a8c95;
+  --t4: #4f9f97;
+  --t5: #b98d4f;
+  --t6: #9c5536;
+  --accent: #1f6f86;
+  --stone: #edf0f1;
+  --gut: clamp(18px, 4vw, 40px);
+  --edge: max(var(--gut), calc((100vw - 1320px) / 2 + var(--gut)));
+  --cut: min(6vw, 80px);
+  --font: "Jost", "Futura", "Century Gothic", "Avenir Next", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+html[data-lang="en"] .gl, html[data-lang="gl"] .en { display: none !important; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.65; font-weight: 400; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-weight: 300; text-wrap: balance; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.wrap { max-width: 1320px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
+.texture { }
+.label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+h2.band-title { font-size: clamp(2.1rem, 4.2vw, 2.9rem); line-height: 1.1; letter-spacing: -0.005em; }
+h2.band-title::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 14px; background: var(--accent); }
+.band.dark h2.band-title::after { margin-inline: auto; background: var(--t5); }
+
+/* Top bar */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--dark); color: #eee; }
+.topbar .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.topbar .brand { font-size: 1.25rem; font-weight: 400; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; }
+.topbar nav { display: flex; gap: 22px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a { font-size: 0.92rem; color: #c3d0da; text-decoration: none; white-space: nowrap; }
+.topbar nav a:hover { color: #fff; }
+.lang { display: flex; border: 1px solid #5a5e63; }
+.lang button { font: inherit; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; background: transparent; color: #b8babd; border: 0; padding: 4px 9px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #eee; color: var(--dark); }
+
+/* Hero: the seaside photo is pinned to the right at its natural proportions (never stretched to the
+   full width), its sea side fading into the navy behind the name; slanted lower edge */
+.hero {
+  position: relative; z-index: 2; color: #fff; background: var(--dark); overflow: hidden;
+  min-height: clamp(420px, 40vw, 560px); display: flex; align-items: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--cut)));
+}
+.hero::before {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; aspect-ratio: 1440 / 664;
+  background: url("photo-wide.jpg") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 52%);
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 52%);
+}
+.hero-in { position: relative; width: 100%; padding-block: 48px calc(48px + var(--cut)); }
+.hero-in > * { max-width: 560px; }
+.kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #9fd2d8; }
+.hero h1 { margin: 14px 0 20px; font-size: clamp(2.8rem, 6vw, 5.4rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; }
+.hero .sub { max-width: 44ch; font-size: clamp(1rem, 1.6vw, 1.18rem); font-weight: 300; color: #d5e2ea; line-height: 1.55; }
+.exps { margin-top: 26px; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.exps i { display: inline-block; width: 22px; height: 2px; background: var(--t5); }
+.exps .was { color: #a9bfcd; font-weight: 400; }
+
+/* About + info */
+.about { display: grid; grid-template-columns: calc(var(--edge) + 0.64 * (min(100vw, 1320px) - 2 * var(--gut))) minmax(0, 1fr); margin-top: calc(-1 * var(--cut)); }
+.about .main { background: var(--sand); padding: calc(clamp(36px, 5vw, 60px) + var(--cut)) clamp(24px, 4vw, 52px) clamp(40px, 5vw, 64px) var(--edge); }
+.about .info { background: var(--blue); color: #fff; padding: calc(clamp(36px, 5vw, 60px) + var(--cut)) var(--edge) clamp(40px, 5vw, 64px) clamp(24px, 3vw, 40px); }
+.quote { margin: 4px 0 22px; }
+.quote .label { color: var(--t6); font-size: 0.86rem; }
+.about .main p { max-width: 70ch; }
+.about .prose { display: grid; gap: 0.9em; margin-top: 12px; }
+.infoblocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 34px; }
+.infoblock { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; }
+.infoblock svg { width: 30px; height: 30px; fill: none; stroke: var(--t6); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; grid-row: span 2; }
+.infoblock .label { color: var(--ink); }
+.infoblock p { font-size: 0.93rem; line-height: 1.5; }
+.info h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin-bottom: 22px; }
+.info dl { margin: 0; display: grid; gap: 14px; }
+.info dt { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #a9cbe0; }
+.info dd { margin: 2px 0 0; font-size: 0.97rem; line-height: 1.5; }
+.info a { color: #fff; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 3px; }
+.info a:hover { text-decoration-color: #fff; }
+
+/* Bands */
+.band { padding: clamp(48px, 7vw, 84px) 0; }
+.band .lead { margin-top: 14px; max-width: 72ch; font-size: 1.08rem; }
+.band.white .lead { color: var(--muted); }
+
+.research-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 44px; }
+.ritem { display: grid; gap: 8px; align-content: start; }
+.ritem svg { width: 40px; height: 40px; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.ritem h3 { font-size: 1.3rem; font-weight: 500; letter-spacing: 0; }
+.ritem p { font-size: 0.97rem; color: var(--muted); }
+.ritem .ref { font-size: 0.88rem; color: #8a8e93; }
+
+.band.dark { position: relative; z-index: 1; background: var(--dark); color: #e6e7e8; margin-block: -5vw; padding-block: calc(clamp(48px, 7vw, 84px) + 5vw); clip-path: polygon(0 5vw, 100% 0, 100% calc(100% - 5vw), 0 100%); }
+#research { padding-bottom: calc(clamp(48px, 7vw, 84px) + 5vw); }
+#teaching { padding-top: calc(clamp(48px, 7vw, 84px) + 5vw); }
+.band.dark .band-title { text-align: center; }
+.band.dark .lead { margin-inline: auto; text-align: center; color: #b4c3cf; }
+.band.dark a { color: #9fd0f2; text-decoration-color: rgba(159,208,242,.4); text-underline-offset: 3px; }
+.pubs { margin: 48px 0 0; counter-reset: p; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+.pubs li { counter-increment: p; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 22px 0 24px; border-top: 1px solid rgba(255,255,255,.12); }
+.pubs li::before { content: counter(p, decimal-leading-zero); font-weight: 300; font-size: 1.9rem; color: #e2c48f; line-height: 1.05; }
+.pubs .t { text-wrap: pretty; }
+.pubs .t { font-size: 1.1rem; font-weight: 500; line-height: 1.4; color: #fff; }
+.pubs .t em { font-style: normal; font-weight: 400; color: #e2c48f; }
+.pubs .a { font-size: 0.93rem; color: #b9bcbf; }
+.pubs .r { font-size: 0.93rem; }
+.pubs .r a { margin-left: 10px; }
+.pubs .n { font-size: 0.93rem; color: #b9bcbf; font-style: italic; }
+.talks-title { margin: 72px 0 0; font-size: 1.9rem; }
+.talks-title::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 12px; background: var(--t5); }
+.talks { margin: 24px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+.talks li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.12); }
+.talks .y { color: #8a8e93; font-variant-numeric: tabular-nums; }
+.talks b { font-weight: 500; color: #fff; }
+.talks .d { display: block; font-size: 0.92rem; color: #b9bcbf; }
+
+.band.stone { background: var(--stone); }
+.cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+h3.sub { font-size: 1.25rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; margin: 40px 0 14px; }
+.courses li { padding: 10px 0; border-top: 1px solid rgba(0,0,0,.12); }
+.courses li:first-child { border-top: 0; }
+.courses b { font-weight: 500; }
+.courses .d { display: block; font-size: 0.93rem; color: var(--muted); }
+.numbers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 8px; border-top: 1px solid rgba(0,0,0,.15); border-bottom: 1px solid rgba(0,0,0,.15); }
+.numbers div { padding: 16px 10px 14px 0; }
+.numbers b { display: block; font-size: 2.4rem; font-weight: 300; line-height: 1; }
+.numbers span { display: block; margin-top: 6px; font-size: 0.86rem; color: var(--muted); line-height: 1.3; }
+.alumni li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid rgba(0,0,0,.12); }
+.alumni li:first-child { border-top: 0; }
+.alumni .y { color: var(--muted); font-variant-numeric: tabular-nums; }
+.alumni b { font-weight: 500; }
+.alumni .d { display: block; font-size: 0.92rem; color: var(--muted); }
+
+.band.white { background: var(--paper); }
+.timeline li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid #e3e3e3; }
+.timeline li:first-child { border-top: 0; }
+.timeline .y { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.95rem; padding-top: 1px; }
+.timeline b { font-weight: 500; }
+.timeline .d { display: block; font-size: 0.93rem; color: var(--muted); }
+.plain li { padding: 9px 0; border-top: 1px solid #e3e3e3; }
+.plain li:first-child { border-top: 0; }
+.plain .d { display: block; font-size: 0.92rem; color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-top: 1px solid #e3e3e3; }
+thead th { border-top: 0; border-bottom: 2px solid var(--ink); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+td small { display: block; font-size: 0.86rem; color: var(--muted); }
+td.p { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+td.n, th.n { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.mail { font: inherit; font-size: 0.9em; color: inherit; background: transparent; border: 1px solid currentColor; padding: 1px 10px; margin: 2px 0; cursor: pointer; opacity: .9; }
+.mail:hover { opacity: 1; background: rgba(255,255,255,.12); }
+
+/* Footer */
+footer { background: var(--darker); color: #b9bcbf; padding: 48px 0 28px; }
+footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+footer h3 { font-size: 0.86rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #e6e7e8; margin-bottom: 12px; }
+footer p, footer li { font-size: 0.93rem; line-height: 1.7; }
+footer a { color: #d6d8da; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
+footer a:hover { color: #fff; }
+.social { display: flex; flex-wrap: wrap; gap: 8px; }
+.social a { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 10px; background: #22405a; color: #e6e7e8; text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; transition: background .2s; }
+.social a:hover { background: var(--t2); }
+footer .copy { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a3d41; font-size: 0.85rem; color: #8a8e93; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 980px) {
+  .pubs, .talks { grid-template-columns: 1fr; }
+  .hero { display: block; min-height: 0; }
+  .hero::before { left: 0; bottom: auto; height: min(62vw, 440px); aspect-ratio: auto; background-position: 62% 30%;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .hero-in { padding-top: calc(min(62vw, 440px) - 40px); }
+  .about { grid-template-columns: 1fr; }
+  .about .main, .about .info { padding-inline: var(--gut); }
+  .about .info { padding-top: clamp(36px, 5vw, 60px); }
+  .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  html { scroll-padding-top: 100px; }
+  .topbar .wrap { height: auto; flex-wrap: wrap; row-gap: 6px; padding-block: 10px; }
+  .topbar nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; gap: 4px 16px; overflow: visible; }
+  .topbar nav a { font-size: 0.88rem; }
+  .lang { margin-left: auto; flex: none; }
+  .infoblocks, .research-grid, .cols-2, footer .cols { grid-template-columns: 1fr; }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar texture">
+  <div class="wrap">
+    <a class="brand" href="#top">Xabier Cid Vidal</a>
+    <nav aria-label="Sections">
+      <a href="#about"><span class="en">About</span><span class="gl">Sobre min</span></a>
+      <a href="#research"><span class="en">Research</span><span class="gl">Investigación</span></a>
+      <a href="#publications"><span class="en">Publications</span><span class="gl">Publicacións</span></a>
+      <a href="#teaching"><span class="en">Teaching</span><span class="gl">Docencia</span></a>
+      <a href="#cv">CV</a>
+      <a href="#contact"><span class="en">Contact</span><span class="gl">Contacto</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Lingua">
+      <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
+      <button type="button" data-set-lang="gl" aria-pressed="false" title="Galego">GL</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-label="Xabier Cid Vidal">
+  <div class="hero-in wrap">
+    <p class="kicker"><span class="en">Experimental particle physics</span><span class="gl">Física experimental de partículas</span></p>
+    <h1>Xabier<br>Cid Vidal</h1>
+    <p class="sub"><span class="en">Associate Professor</span><span class="gl">Profesor titular</span> · Universidade de Santiago de Compostela<br>Instituto Galego de Física de Altas Enerxías (IGFAE)</p>
+    <p class="exps">CMS <i></i> CODEX-b <i></i> <span class="was">LHCb 2007–2026</span></p>
+  </div>
+</section>
+
+<!-- ABOUT + INFO -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="main">
+    <h2 class="band-title" id="about-h"><span class="en">About me</span><span class="gl">Sobre min</span></h2>
+    <div class="quote"><p class="label"><span class="en">Long-lived particles and searches beyond the Standard Model</span><span class="gl">Partículas de longa vida e procuras máis alá do Modelo Estándar</span></p></div>
+    <div class="prose">
+      <p class="en">I am an experimental particle physicist and Associate Professor at the Universidade de Santiago de Compostela (USC), and a member of the Instituto Galego de Física de Altas Enerxías (IGFAE). I work on searches for long-lived particles (LLPs) and on new methods to look for physics beyond the Standard Model.</p>
+      <p class="gl">Son físico experimental de partículas, profesor titular da Universidade de Santiago de Compostela (USC) e membro do Instituto Galego de Física de Altas Enerxías (IGFAE). Traballo na procura de partículas de longa vida (LLP) e en novos métodos para buscar física máis alá do Modelo Estándar.</p>
+      <p class="en">I was a member of the LHCb collaboration at CERN from 2007 until March 2026, when I moved to CMS and founded the IGFAE group on high-sensitivity unconventional searches, which I lead. I also lead IGFAE's work on the reconstruction and software of the CMS Phase-2 MIP Timing Detector, and I co-founded CODEX-b, a proposed detector for long-lived particles.</p>
+      <p class="gl">Fun membro da colaboración LHCb do CERN desde 2007 ata marzo de 2026, cando me incorporei a CMS e fundei no IGFAE o grupo de procuras non convencionais de alta sensibilidade, que dirixo. Tamén dirixo o traballo do IGFAE en reconstrución e software do MIP Timing Detector da fase 2 de CMS, e son cofundador de CODEX-b, un detector proposto para partículas de longa vida.</p>
+      <p class="en">At USC I teach nuclear and particle physics and computational physics, and I coordinate the Doctoral Programme in Nuclear and Particle Physics.</p>
+      <p class="gl">Na USC imparto docencia de física nuclear e de partículas e de física computacional, e coordino o Programa de Doutoramento en Física Nuclear e de Partículas.</p>
+    </div>
+    <div class="infoblocks">
+      <div class="infoblock">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="2"/><ellipse cx="16" cy="16" rx="12" ry="5"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(120 16 16)"/></svg>
+        <span class="label"><span class="en">Research</span><span class="gl">Investigación</span></span>
+        <p>CMS, CODEX-b, MODE<br><span class="en">LHCb (2007–2026)</span><span class="gl">LHCb (2007–2026)</span></p>
+      </div>
+      <div class="infoblock">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v6c2 2 4.5 3 7 3s5-1 7-3v-6"/></svg>
+        <span class="label"><span class="en">Teaching</span><span class="gl">Docencia</span></span>
+        <p><span class="en">USC Faculty of Physics</span><span class="gl">Facultade de Física da USC</span><br><span class="en">Doctoral programme coordinator</span><span class="gl">Coordinador do doutoramento</span></p>
+      </div>
+      <div class="infoblock">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8z"/><path d="M19 4v6h6"/></svg>
+        <span class="label"><span class="en">Education</span><span class="gl">Formación</span></span>
+        <p><span class="en">PhD in Particle Physics</span><span class="gl">Doutoramento en Física de Partículas</span><br>USC, 2012</p>
+      </div>
+    </div>
+  </div>
+  <aside class="info texture" aria-labelledby="info-h">
+    <h2 id="info-h"><span class="en">Personal info</span><span class="gl">Datos</span></h2>
+    <dl>
+      <div><dt><span class="en">Position</span><span class="gl">Posto</span></dt><dd><span class="en">Associate Professor (Profesor Titular)</span><span class="gl">Profesor titular</span>, Universidade de Santiago de Compostela</dd></div>
+      <div><dt><span class="en">Institute</span><span class="gl">Instituto</span></dt><dd>Instituto Galego de Física de Altas Enerxías (IGFAE)</dd></div>
+      <div><dt><span class="en">E-mail</span><span class="gl">Correo</span></dt><dd><button type="button" class="mail" data-u="dic.reibax" data-d="lag.csu"><span class="en">Show USC e-mail</span><span class="gl">Amosar correo USC</span></button><br><button type="button" class="mail" data-u="ladiv.dic.reibax" data-d="hc.nrec"><span class="en">Show CERN e-mail</span><span class="gl">Amosar correo CERN</span></button></dd></div>
+      <div><dt><span class="en">Office</span><span class="gl">Despacho</span></dt><dd>A1_07, IGFAE, Campus Vida · +34 881 813 581</dd></div>
+      <div><dt><span class="en">Profiles</span><span class="gl">Perfís</span></dt><dd><a href="https://inspirehep.net/authors/1070808">INSPIRE-HEP</a> · <a href="https://orcid.org/0000-0002-0468-541X">ORCID</a> · <a href="https://github.com/xabiercidvidal">GitHub</a><br><a href="https://www.usc.gal/gl/departamento/fisica-particulas/directorio/xabier-cid-vidal-59371"><span class="en">USC teaching profile</span><span class="gl">Perfil docente USC</span></a> · <a href="https://investigacion.usc.gal/investigadores/58655/detalle?lang=gl"><span class="en">USC research portal</span><span class="gl">Portal de investigación USC</span></a></dd></div>
+    </dl>
+  </aside>
+</section>
+
+<!-- RESEARCH -->
+<section class="band white" id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <h2 class="band-title" id="research-h"><span class="en">Research</span><span class="gl">Investigación</span></h2>
+    <p class="lead en">My career has moved from flavour physics towards searches for new physics, in particular long-lived particles and other “stealth” signatures that conventional analyses are not designed to catch.</p>
+    <p class="lead gl">A miña carreira evolucionou desde a física do sabor cara á procura de nova física, en particular de partículas de longa vida e doutras sinaturas «furtivas» que as análises convencionais non están deseñadas para detectar.</p>
+
+    <div class="research-grid">
+      <div class="ritem">
+        <svg viewBox="0 0 32 32" stroke="#1f6f86" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><path d="M16 4v5M16 23v5M4 16h5M23 16h5"/></svg>
+        <h3><span class="en">CMS and the MTD</span><span class="gl">CMS e o MTD</span></h3>
+        <p class="en">Since March 2026 I lead the IGFAE CMS group on high-sensitivity unconventional searches, which works on LLP analyses and on the Phase-2 MIP Timing Detector. I lead IGFAE's effort on MTD reconstruction and software, and the group manages CMS Talk, the collaboration's internal discussion platform.</p>
+        <p class="gl">Desde marzo de 2026 dirixo o grupo de CMS do IGFAE de procuras non convencionais de alta sensibilidade, que traballa en análises de LLP e no MIP Timing Detector da fase 2. Dirixo o traballo do IGFAE en reconstrución e software do MTD, e o grupo xestiona CMS Talk, a plataforma interna de discusión da colaboración.</p>
+      </div>
+      <div class="ritem">
+        <svg viewBox="0 0 32 32" stroke="#1d4e6b" aria-hidden="true"><circle cx="5" cy="25" r="2"/><path d="M7 23l9-9" stroke-dasharray="2 3"/><circle cx="17" cy="13" r="2"/><path d="M18.5 11.5L27 4M19 13.5l9 1M17.5 15l3 11"/></svg>
+        <h3><span class="en">Long-lived particles</span><span class="gl">Partículas de longa vida</span></h3>
+        <p class="en">One of the founders of the LHC long-lived particle community, one of the editors of its founding review and organiser of its first three workshops. With theorists I have built a phenomenology programme on new LLP signatures.</p>
+        <p class="gl">Un dos fundadores da comunidade de partículas de longa vida do LHC, un dos editores da súa revisión fundacional e organizador dos seus tres primeiros workshops. Xunto con teóricos desenvolvín un programa de fenomenoloxía sobre novas sinaturas de LLP.</p>
+      </div>
+      <div class="ritem">
+        <svg viewBox="0 0 32 32" stroke="#2a8c95" aria-hidden="true"><rect x="6" y="8" width="20" height="16"/><path d="M6 13h20M6 19h20M13 8v16M19 8v16"/></svg>
+        <h3>CODEX-b</h3>
+        <p class="en">Co-founder of CODEX-b, a proposed detector dedicated to long-lived particles at the LHC, and its Physics Coordinator since 2020. I direct the physics programme of the collaboration and lead its largest group, at IGFAE.</p>
+        <p class="gl">Cofundador de CODEX-b, un detector dedicado a partículas de longa vida proposto para o LHC, e o seu coordinador de física desde 2020. Dirixo o programa de física da colaboración e o seu grupo máis numeroso, no IGFAE.</p>
+      </div>
+      <div class="ritem">
+        <svg viewBox="0 0 32 32" stroke="#b98d4f" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="6" cy="22" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="25" r="2"/><circle cx="26" cy="16" r="2"/><path d="M8 10l6-3M8 10l6 6M8 22l6-6M8 22l6 3M18 7l6 9M18 16h6M18 25l6-9"/></svg>
+        <h3><span class="en">Machine learning</span><span class="gl">Aprendizaxe automática</span></h3>
+        <p class="en">Machine-learning-based real-time selection, such as the real-time discrimination of photon pairs at LHCb, and the optimisation of detector design with differentiable programming within the MODE collaboration.</p>
+        <p class="gl">Selección en tempo real baseada en aprendizaxe automática, como a discriminación en tempo real de pares de fotóns en LHCb, e optimización do deseño de detectores con programación diferenciable dentro da colaboración MODE.</p>
+      </div>
+      <div class="ritem" style="grid-column: span 2;">
+        <svg viewBox="0 0 32 32" stroke="#9c5536" aria-hidden="true"><path d="M4 26h24"/><path d="M8 26V14M14 26V8M20 26V12M26 26V18"/></svg>
+        <h3>LHCb, 2007–2026</h3>
+        <p class="en">I worked on more than 20 published LHCb analyses and led 15 of them as contact author, one of the two or three people who carry each analysis. I was the first proponent of the LHCb search for K⁰<sub>S</sub> → μμ, proposed and directed the first Higgs boson search at LHCb (the first H → cc̄ search at the LHC), and led searches for dark photons, inflatons and hadronic LLPs, as well as technical work on the trigger, particle identification, simulation and the VELO upgrade.</p>
+        <p class="gl">Traballei en máis de 20 análises publicadas de LHCb e dirixín 15 delas como <i>contact author</i>, unha das dúas ou tres persoas que levan cada análise. Fun o primeiro proponente da procura de K⁰<sub>S</sub> → μμ en LHCb, propuxen e dirixín a primeira procura do bosón de Higgs en LHCb (a primeira procura de H → cc̄ no LHC) e dirixín procuras de fotóns escuros, inflatóns e LLP hadrónicas, ademais de traballo técnico en trigger, identificación de partículas, simulación e na actualización do VELO.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="band dark texture" id="publications" aria-labelledby="pubs-h">
+  <div class="wrap">
+    <h2 class="band-title" id="pubs-h"><span class="en">Published work (highlights)</span><span class="gl">Publicacións (selección)</span></h2>
+    <p class="lead en">Most of my papers are signed by large collaborations, so this list focuses on work where my contribution is direct; it is indicated in parentheses. The complete list is on <a href="https://inspirehep.net/authors/1070808">INSPIRE-HEP</a> and <a href="https://orcid.org/0000-0002-0468-541X">ORCID</a>.</p>
+    <p class="lead gl">A maioría dos meus artigos están asinados por grandes colaboracións, polo que esta lista recolle traballos cunha contribución directa miña, indicada entre parénteses. A lista completa está en <a href="https://inspirehep.net/authors/1070808">INSPIRE-HEP</a> e <a href="https://orcid.org/0000-0002-0468-541X">ORCID</a>.</p>
+    <ol class="pubs">
+      <li><div>
+        <p class="t">Searching for quirks at LHCb <em><span class="en">(corresponding author)</span><span class="gl">(autor de correspondencia)</span></em></p>
+        <p class="a">X. Cid Vidal, M. Fernández Gómez, M. Low, A. Novo Cal, Y. Tsai, C. Vázquez Sierra</p>
+        <p class="r">JHEP 06 (2026) 037 <a href="https://doi.org/10.1007/JHEP06(2026)037">DOI</a><a href="https://arxiv.org/abs/2601.09023">arXiv</a></p>
+      </div></li>
+      <li><div>
+        <p class="t">Unleashing the full power of LHCb to probe stealth new physics <em><span class="en">(corresponding author)</span><span class="gl">(autor de correspondencia)</span></em></p>
+        <p class="a">M. Borsato, X. Cid Vidal, Y. Tsai et al.</p>
+        <p class="r">Rep. Prog. Phys. 85 (2022) 024201 <a href="https://doi.org/10.1088/1361-6633/ac4649">DOI</a><a href="https://arxiv.org/abs/2105.12668">arXiv</a></p>
+      </div></li>
+      <li><div>
+        <p class="t">Prospects on searches for baryonic dark matter produced in b-hadron decays at LHCb <em><span class="en">(corresponding author)</span><span class="gl">(autor de correspondencia)</span></em></p>
+        <p class="a">A. Brea Rodríguez, V. Chobanova, X. Cid Vidal et al.</p>
+        <p class="r">Eur. Phys. J. C 81 (2021) 964 <a href="https://doi.org/10.1140/epjc/s10052-021-09762-w">DOI</a><a href="https://arxiv.org/abs/2106.12870">arXiv</a></p>
+      </div></li>
+      <li><div>
+        <p class="t">Searching for long-lived particles beyond the Standard Model at the Large Hadron Collider <em><span class="en">(editor)</span><span class="gl">(editor)</span></em></p>
+        <p class="a">J. Alimena, J. Beacham, M. Borsato et al.</p>
+        <p class="r">J. Phys. G 47 (2020) 090501 <a href="https://doi.org/10.1088/1361-6471/ab4574">DOI</a><a href="https://arxiv.org/abs/1903.04497">arXiv</a></p>
+        <p class="n en">Founding review of the LHC long-lived particle community.</p>
+        <p class="n gl">Revisión fundacional da comunidade de partículas de longa vida do LHC.</p>
+      </div></li>
+      <li><div>
+        <p class="t">Exclusive displaced hadronic signatures in the LHC forward region <em><span class="en">(first author)</span><span class="gl">(primeiro autor)</span></em></p>
+        <p class="a">X. Cid Vidal, Y. Tsai, J. Zurita</p>
+        <p class="r">JHEP 01 (2020) 115 <a href="https://doi.org/10.1007/JHEP01(2020)115">DOI</a><a href="https://arxiv.org/abs/1910.05225">arXiv</a></p>
+      </div></li>
+      <li><div>
+        <p class="t">Report from Working Group 3: Beyond the Standard Model physics at the HL-LHC and HE-LHC <em><span class="en">(convener)</span><span class="gl">(convener)</span></em></p>
+        <p class="a">X. Cid Vidal, M. D'Onofrio, P. J. Fox et al.</p>
+        <p class="r">CERN Yellow Rep. Monogr. 7 (2019) 585 <a href="https://doi.org/10.23731/CYRM-2019-007.585">DOI</a><a href="https://arxiv.org/abs/1812.07831">arXiv</a></p>
+      </div></li>
+      <li><div>
+        <p class="t">Real-time discrimination of photon pairs using machine learning at the LHC <em><span class="en">(corresponding author)</span><span class="gl">(autor de correspondencia)</span></em></p>
+        <p class="a">S. Benson, A. Casais Vidal, X. Cid Vidal, A. Puig Navarro</p>
+        <p class="r">SciPost Phys. 7 (2019) 062 <a href="https://doi.org/10.21468/SciPostPhys.7.5.062">DOI</a><a href="https://arxiv.org/abs/1906.09058">arXiv</a></p>
+      </div></li>
+      <li><div>
+        <p class="t">Search for dark photons produced in 13 TeV pp collisions <em><span class="en">(contact author of the full Run 2 update)</span><span class="gl">(contact author da actualización co Run 2 completo)</span></em></p>
+        <p class="a">LHCb collaboration</p>
+        <p class="r">Phys. Rev. Lett. 120 (2018) 061801 <a href="https://doi.org/10.1103/PhysRevLett.120.061801">DOI</a><a href="https://arxiv.org/abs/1710.02867">arXiv</a></p>
+        <p class="n en">Full Run 2 update: Phys. Rev. Lett. 124 (2020) 041801.</p>
+        <p class="n gl">Actualización co Run 2 completo: Phys. Rev. Lett. 124 (2020) 041801.</p>
+      </div></li>
+      <li><div>
+        <p class="t">Measurement of forward tt̄, W+bb̄ and W+cc̄ production in pp collisions at √s = 8 TeV <em><span class="en">(corresponding author, analysis coordinator)</span><span class="gl">(autor de correspondencia, coordinador da análise)</span></em></p>
+        <p class="a">LHCb collaboration</p>
+        <p class="r">Phys. Lett. B 767 (2017) 110 <a href="https://doi.org/10.1016/j.physletb.2017.01.044">DOI</a></p>
+        <p class="n en">The analysis also gave the first H → cc̄ search at the LHC.</p>
+        <p class="n gl">A análise deu tamén a primeira procura de H → cc̄ no LHC.</p>
+      </div></li>
+      <li><div>
+        <p class="t">Search for the rare decay K⁰<sub>S</sub> → μ⁺μ⁻ <em><span class="en">(corresponding author, first proponent)</span><span class="gl">(autor de correspondencia, primeiro proponente)</span></em></p>
+        <p class="a">LHCb collaboration</p>
+        <p class="r">JHEP 01 (2013) 090 <a href="https://doi.org/10.1007/JHEP01(2013)090">DOI</a><a href="https://arxiv.org/abs/1209.4029">arXiv</a></p>
+        <p class="n en">Later extended with the full Run 2 sample: Phys. Rev. Lett. 125 (2020) 231801.</p>
+        <p class="n gl">Estendida despois coa mostra completa do Run 2: Phys. Rev. Lett. 125 (2020) 231801.</p>
+      </div></li>
+    </ol>
+
+    <h3 class="talks-title"><span class="en">Selected talks</span><span class="gl">Charlas seleccionadas</span></h3>
+    <ul class="talks">
+      <li><span class="y">2026</span><span><b>The experimental quest of flavour</b><span class="d"><span class="en">Invited plenary</span><span class="gl">Plenario invitado</span> · Invisibles 2026, A Coruña</span></span></li>
+      <li><span class="y">2023</span><span><b>Flavor physics status report</b><span class="d"><span class="en">Invited plenary</span><span class="gl">Plenario invitado</span> · IMFP 2023, Santander</span></span></li>
+      <li><span class="y">2021</span><span><b>Dark sector and new ideas for LLP searches at LHCb</b><span class="d"><span class="en">Invited keynote</span><span class="gl">Charla principal invitada</span> · Anomalies and precision in the Belle II era, HEPHY, Vienna</span></span></li>
+      <li><span class="y">2021</span><span><b>Exploring new possibilities to discover a light pseudo-scalar at LHCb</b><span class="d"><span class="en">Plenary</span><span class="gl">Plenario</span> · Offshell-2021</span></span></li>
+      <li><span class="y">2020</span><span><b>Searches for dark photons at LHCb</b><span class="d"><span class="en">On behalf of LHCb</span><span class="gl">En nome de LHCb</span> · ICHEP 2020, Prague</span></span></li>
+      <li><span class="y">2018</span><span><b>Exotic searches: prompt signatures</b><span class="d"><span class="en">Invited plenary on behalf of ATLAS, CMS and LHCb</span><span class="gl">Plenario invitado en nome de ATLAS, CMS e LHCb</span> · SUSY 2018, Barcelona</span></span></li>
+      <li><span class="y">2017</span><span><b>Physics with electroweak gauge bosons in the forward direction at LHCb</b><span class="d"><span class="en">Plenary on behalf of LHCb</span><span class="gl">Plenario en nome de LHCb</span> · Rencontres de Moriond QCD</span></span></li>
+      <li><span class="y">2010</span><span><b>Muon identification in the LHCb experiment</b><span class="d"><span class="en">Plenary on behalf of LHCb</span><span class="gl">Plenario en nome de LHCb</span> · Rencontres de Moriond EW</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section class="band stone" id="teaching" aria-labelledby="teaching-h">
+  <div class="wrap">
+    <h2 class="band-title" id="teaching-h"><span class="en">Teaching and supervision</span><span class="gl">Docencia e dirección</span></h2>
+    <p class="lead en">I have taught at USC since 2010, about 1,000 hours in undergraduate and master's courses. Current courses and schedules are in my <a href="https://www.usc.gal/gl/departamento/fisica-particulas/directorio/xabier-cid-vidal-59371">teaching profile at USC</a>; materials for several of my courses are on <a href="https://github.com/xabiercidvidal">GitHub</a>.</p>
+    <p class="lead gl">Imparto docencia na USC desde 2010, unhas 1.000 horas en materias de grao e mestrado. As materias e horarios actuais están no meu <a href="https://www.usc.gal/gl/departamento/fisica-particulas/directorio/xabier-cid-vidal-59371">perfil docente da USC</a>; os materiais de varias das miñas materias están en <a href="https://github.com/xabiercidvidal">GitHub</a>.</p>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="sub"><span class="en">Courses</span><span class="gl">Materias</span></h3>
+        <ul class="courses">
+          <li><b>Física Nuclear e de Partículas</b><span class="d"><span class="en">Degree in Physics (4th year) and double degrees with Mathematics and with Chemistry</span><span class="gl">Grao en Física (4º curso) e dobres graos con Matemáticas e con Química</span></span></li>
+          <li><b>Métodos Matemáticos III</b><span class="d"><span class="en">Degree in Physics (1st year) and double degree with Chemistry</span><span class="gl">Grao en Física (1º curso) e dobre grao con Química</span></span></li>
+          <li><b>Física Computacional Avanzada</b><span class="d"><span class="en">Master's in Physics</span><span class="gl">Máster en Física</span></span></li>
+          <li><b>Machine Learning</b><span class="d"><span class="en">Author of part of the course material</span><span class="gl">Autor de parte do material da materia</span></span></li>
+        </ul>
+
+        <h3 class="sub"><span class="en">Doctoral programme</span><span class="gl">Programa de doutoramento</span></h3>
+        <p class="en">Coordinator of the academic committee of the USC Doctoral Programme in Nuclear and Particle Physics. Member of 11 PhD examination committees in Spain, Italy, Switzerland and Latvia.</p>
+        <p class="gl">Coordinador da comisión académica do Programa de Doutoramento en Física Nuclear e de Partículas da USC. Membro de 11 tribunais de tese en España, Italia, Suíza e Letonia.</p>
+      </div>
+      <div>
+        <h3 class="sub"><span class="en">Supervision</span><span class="gl">Dirección de traballos</span></h3>
+        <div class="numbers">
+          <div><b>6</b><span class="en">PhD theses completed</span><span class="gl">teses defendidas</span></div>
+          <div><b>7</b><span class="en">PhD theses in progress</span><span class="gl">teses en curso</span></div>
+          <div><b>9</b><span class="en">master's theses</span><span class="gl">TFM</span></div>
+          <div><b>15</b><span class="en">bachelor's theses</span><span class="gl">TFG</span></div>
+          <div><b>16</b><span class="en">summer students</span><span class="gl">estudantes de verán</span></div>
+        </div>
+        <h3 class="sub"><span class="en">Completed PhD theses</span><span class="gl">Teses dirixidas</span></h3>
+        <ul class="alumni">
+          <li><span class="y">2025</span><span><b>Emilio Xosé Rodríguez Fernández</b><span class="d"><span class="en">Now postdoc at UCLA</span><span class="gl">Agora posdoutoral na UCLA</span></span></span></li>
+          <li><span class="y">2025</span><span><b>Miguel Fernández Gómez</b><span class="d"><span class="en">Now postdoc at EPFL</span><span class="gl">Agora posdoutoral na EPFL</span></span></span></li>
+          <li><span class="y">2024</span><span><b>Saúl López Soliño</b><span class="d"><span class="en">Now radiophysicist at Vigo Hospital</span><span class="gl">Agora radiofísico no hospital de Vigo</span></span></span></li>
+          <li><span class="y">2024</span><span><b>Alexandre Brea Rodríguez</b><span class="d"><span class="en">Now postdoc at EPFL</span><span class="gl">Agora posdoutoral na EPFL</span></span></span></li>
+          <li><span class="y">2023</span><span><b>Adrián Casais Vidal</b><span class="d"><span class="en">Now at INDRA</span><span class="gl">Agora en INDRA</span></span></span></li>
+          <li><span class="y">2019</span><span><b>Miriam Lucio Martínez</b><span class="d"><span class="en">Now Ramón y Cajal fellow at IFIC</span><span class="gl">Agora investigadora Ramón y Cajal no IFIC</span></span></span></li>
+        </ul>
+        <p style="margin-top:14px; font-size:.93rem" class="en">Students interested in a bachelor's, master's or PhD thesis with me are welcome to get in touch.</p>
+        <p style="margin-top:14px; font-size:.93rem" class="gl">Se tes interese en facer comigo un TFG, un TFM ou unha tese de doutoramento, escríbeme.</p>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="en">Outreach</span><span class="gl">Divulgación</span></h3>
+    <p class="en" style="max-width:80ch">Talks in secondary schools and for teachers, including an invited plenary at the XXXVIII ENCIGA congress of Galician science teachers (2024); the “Partículas de larga vida” video, which I narrated and co-wrote; a dissemination web page (<a href="http://www.lhc-closer.es">lhc-closer.es</a>); more than 15 outreach articles in Phys. Educ. and The Physics Teacher. Former LHCb visit guide, IGFAE outreach convener and coordinator of the CERN Master Classes at USC.</p>
+    <p class="gl" style="max-width:80ch">Charlas en centros de secundaria e para profesorado, entre elas un plenario invitado no XXXVIII congreso ENCIGA do profesorado galego de ciencias (2024); o vídeo «Partículas de larga vida», que narrei e coescribín; unha páxina web de divulgación (<a href="http://www.lhc-closer.es">lhc-closer.es</a>); e máis de 15 artigos de divulgación en Phys. Educ. e The Physics Teacher. Fun guía de visitas a LHCb, coordinador de divulgación do IGFAE e coordinador das CERN Master Classes na USC.</p>
+  </div>
+</section>
+
+<!-- CV -->
+<section class="band white" id="cv" aria-labelledby="cv-h">
+  <div class="wrap">
+    <h2 class="band-title" id="cv-h">Curriculum vitae</h2>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="sub"><span class="en">Positions</span><span class="gl">Postos</span></h3>
+        <ul class="timeline">
+          <li><span class="y">2022–</span><span><b class="en">Associate Professor (Profesor Titular), USC</b><b class="gl">Profesor titular, USC</b><span class="d en">ANECA accreditation as Catedrático de Universidad (Full Professor)</span><span class="d gl">Acreditación da ANECA como catedrático de universidade</span></span></li>
+          <li><span class="y">2018–2022</span><span><b class="en">Ramón y Cajal fellow, USC</b><b class="gl">Investigador Ramón y Cajal, USC</b></span></li>
+          <li><span class="y">2016–2017</span><span><b class="en">Juan de la Cierva – Incorporación fellow, USC</b><b class="gl">Investigador Juan de la Cierva – Incorporación, USC</b></span></li>
+          <li><span class="y">2013–2015</span><span><b class="en">CERN Research Fellow</b><b class="gl">Research Fellow do CERN</b><span class="d en">Third year funded by MSCA COFUND</span><span class="d gl">Terceiro ano financiado por MSCA COFUND</span></span></li>
+          <li><span class="y">2012</span><span><b class="en">DESY Research Fellow (awarded, declined)</b><b class="gl">Research Fellow de DESY (concedida, rexeitada)</b></span></li>
+          <li><span class="y">2008–2012</span><span><b class="en">FPU predoctoral fellow, USC</b><b class="gl">Bolseiro predoutoral FPU, USC</b></span></li>
+          <li><span class="y">2007</span><span><b class="en">Predoctoral fellow (Xunta de Galicia), USC; CERN Summer Student</b><b class="gl">Bolseiro predoutoral (Xunta de Galicia), USC; Summer Student do CERN</b></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub"><span class="en">Education</span><span class="gl">Formación</span></h3>
+        <ul class="timeline">
+          <li><span class="y">2012</span><span><b class="en">PhD in Particle Physics, USC</b><b class="gl">Doutoramento en Física de Partículas, USC</b></span></li>
+          <li><span class="y">2009</span><span><b class="en">MSc in Particle Physics, USC</b><b class="gl">Máster en Física de Partículas, USC</b></span></li>
+          <li><span class="y">2007</span><span><b class="en">Licentiate in Physics, USC</b><b class="gl">Licenciatura en Física, USC</b></span></li>
+        </ul>
+        <h3 class="sub"><span class="en">Distinctions</span><span class="gl">Distincións</span></h3>
+        <ul class="plain">
+          <li><span class="en">ERC Consolidator Grant 2024: Step-2 interview, which led to the AEI “Europa Excelencia” grant</span><span class="gl">ERC Consolidator Grant 2024: entrevista da fase 2, que levou á axuda «Europa Excelencia» da AEI</span></li>
+          <li><span class="en">Ramón y Cajal fellowship, on first application (success rate below 10%)</span><span class="gl">Contrato Ramón y Cajal, na primeira solicitude (taxa de éxito inferior ao 10 %)</span></li>
+          <li><span class="en">One of the six scientific guarantors of IGFAE's María de Maeztu accreditation</span><span class="gl">Un dos seis científicos garantes da acreditación María de Maeztu do IGFAE</span></li>
+          <li><span class="en">3 research sexenios and 3 teaching quinquenios</span><span class="gl">3 sexenios de investigación e 3 quinquenios docentes</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub"><span class="en">Research funding as principal investigator</span><span class="gl">Financiamento como investigador principal</span></h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th scope="col"><span class="en">Project</span><span class="gl">Proxecto</span></th>
+          <th scope="col"><span class="en">Funder</span><span class="gl">Financiador</span></th>
+          <th scope="col"><span class="en">Period</span><span class="gl">Período</span></th>
+          <th scope="col" class="n"><span class="en">Amount</span><span class="gl">Importe</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Nuevos paradigmas para detectar partículas de larga vida en el LHC<small>Europa Excelencia · EUR2025-164824</small></td><td>AEI</td><td class="p">2025–2027</td><td class="n"><span class="en">€81,383</span><span class="gl">81.383 €</span></td></tr>
+          <tr><td>Convenio para fomentar a actividade investigadora finalista nas convocatorias do ERC<small class="en">Grant for ERC finalists</small><small class="gl">Axuda para finalistas do ERC</small></td><td>GAIN, Xunta de Galicia</td><td class="p">2025–2026</td><td class="n"><span class="en">€50,000</span><span class="gl">50.000 €</span></td></tr>
+          <tr><td>Nuevos enfoques para hallar física más allá del Modelo Estándar buscando partículas de larga vida<small class="en">PID2022-139514NA-C33 · coordinated with U. A Coruña and U. Ramon Llull</small><small class="gl">PID2022-139514NA-C33 · coordinado coa U. da Coruña e a U. Ramon Llull</small></td><td>AEI</td><td class="p">2023–2027</td><td class="n"><span class="en">€114,000</span><span class="gl">114.000 €</span></td></tr>
+          <tr><td>LHCb-CERN Data Challenges-USC<small>PCI2023-145984-2</small></td><td>AEI</td><td class="p">2023–2026</td><td class="n"><span class="en">€72,000</span><span class="gl">72.000 €</span></td></tr>
+          <tr><td>A new IGFAE experiment to detect long-lived particles at CERN<small class="en">Internal call with external selection committee · CODEX-β demonstrator</small><small class="gl">Convocatoria interna con comité de selección externo · demostrador CODEX-β</small></td><td>IGFAE</td><td class="p">2020–2021</td><td class="n"><span class="en">€90,000</span><span class="gl">90.000 €</span></td></tr>
+          <tr><td>Acciones de dinamización Europa Investigación<small>EIN2019-103095</small></td><td>AEI</td><td class="p">2019–2022</td><td class="n"><span class="en">€9,625</span><span class="gl">9.625 €</span></td></tr>
+          <tr><td>Novos enfoques na procura de física alén do Modelo Estándar co experimento LHCb<small class="en">ED431F 2018/01 · “Excelencia” line for Ramón y Cajal awardees</small><small class="gl">ED431F 2018/01 · liña «Excelencia» para investigadores Ramón y Cajal</small></td><td>Xunta de Galicia</td><td class="p">2018–2022</td><td class="n"><span class="en">€114,841</span><span class="gl">114.841 €</span></td></tr>
+          <tr><td><span class="en">Ramón y Cajal fellowship</span><span class="gl">Contrato Ramón y Cajal</span><small>RYC-2016-20073</small></td><td>AEI</td><td class="p">2018–2022</td><td class="n"><span class="en">€208,600</span><span class="gl">208.600 €</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="sub"><span class="en">Coordination</span><span class="gl">Coordinación</span></h3>
+        <ul class="plain">
+          <li><span class="en">Physics Coordinator, CODEX-b</span><span class="gl">Coordinador de física, CODEX-b</span><span class="d"><span class="en">since 2020</span><span class="gl">desde 2020</span></span></li>
+          <li><span class="en">Coordinator, LHC Dark Matter Working Group</span><span class="gl">Coordinador, LHC Dark Matter Working Group</span><span class="d">2018–2023</span></li>
+          <li><span class="en">Convener, BSM High-Luminosity LHC working group</span><span class="gl">Convener, grupo de traballo BSM do HL-LHC</span><span class="d">2017–2019</span></li>
+          <li><span class="en">Convener, LHCb QEE working group</span><span class="gl">Convener, grupo de traballo QEE de LHCb</span><span class="d">2016–2017</span></li>
+          <li><span class="en">Lead of the LHC research line, Smart@HEP group (GI-2218, USC)</span><span class="gl">Responsable da liña LHC do grupo Smart@HEP (GI-2218, USC)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub"><span class="en">Committees</span><span class="gl">Comités</span></h3>
+        <ul class="plain">
+          <li><span class="en">Coordinator of the academic committee, USC Doctoral Programme in Nuclear and Particle Physics</span><span class="gl">Coordinador da comisión académica, Programa de Doutoramento en Física Nuclear e de Partículas</span></li>
+          <li><span class="en">Member, IGFAE Scientific Committee</span><span class="gl">Membro, Comité Científico do IGFAE</span><span class="d"><span class="en">since 2024</span><span class="gl">desde 2024</span></span></li>
+          <li><span class="en">Member, LHCb Speakers' Bureau</span><span class="gl">Membro, LHCb Speakers' Bureau</span><span class="d">2020–2022</span></li>
+          <li><span class="en">ECFA Early-Career Researcher panel: Spanish representative and lead editor of its report</span><span class="gl">Panel ECR do ECFA: representante español e editor principal do seu informe</span><span class="d">2021–2022</span></li>
+          <li><span class="en">Member, MODE collaboration</span><span class="gl">Membro, colaboración MODE</span><span class="d"><span class="en">since 2023</span><span class="gl">desde 2023</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3 class="sub"><span class="en">Events organised</span><span class="gl">Organización de eventos</span></h3>
+        <ul class="plain">
+          <li>IMFP 2025, Santiago de Compostela<span class="d"><span class="en">Principal organiser and chair of the local organising committee</span><span class="gl">Organizador principal e presidente do comité organizador local</span></span></li>
+          <li><span class="en">First three LHC Long-Lived Particle workshops</span><span class="gl">Os tres primeiros workshops LHC Long-Lived Particles</span></li>
+          <li>Stealth Physics at LHCb, Santiago de Compostela, 2020</li>
+          <li>Data Science @ LHC, 2015</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub"><span class="en">Reviewing</span><span class="gl">Avaliación</span></h3>
+        <p class="en">Referee for eight journals, including JHEP, Eur. Phys. J. C, Phys. Lett. B, J. Phys. G and Nucl. Instrum. Meth. A. Proposal reviewer for funding agencies in Spain, Switzerland, the Netherlands, Austria, Peru, Argentina and Chile.</p>
+        <p class="gl">Revisor para oito revistas, entre elas JHEP, Eur. Phys. J. C, Phys. Lett. B, J. Phys. G e Nucl. Instrum. Meth. A. Avaliador de proxectos para axencias de España, Suíza, Países Baixos, Austria, Perú, Arxentina e Chile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact" class="texture">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Xabier Cid Vidal</h3>
+        <p><span class="en">Experimental particle physicist</span><span class="gl">Físico experimental de partículas</span><br>IGFAE, Universidade de Santiago de Compostela<br>Campus Vida, Santiago de Compostela</p>
+      </div>
+      <div>
+        <h3><span class="en">Contact</span><span class="gl">Contacto</span></h3>
+        <ul>
+          <li><button type="button" class="mail" data-u="dic.reibax" data-d="lag.csu"><span class="en">Show USC e-mail</span><span class="gl">Amosar correo USC</span></button></li>
+          <li><button type="button" class="mail" data-u="ladiv.dic.reibax" data-d="hc.nrec"><span class="en">Show CERN e-mail</span><span class="gl">Amosar correo CERN</span></button></li>
+          <li><span class="en">Office</span><span class="gl">Despacho</span> A1_07, IGFAE · +34 881 813 581</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="en">Find me at</span><span class="gl">Tamén en</span></h3>
+        <div class="social">
+          <a href="https://inspirehep.net/authors/1070808" title="INSPIRE-HEP">INSPIRE</a>
+          <a href="https://orcid.org/0000-0002-0468-541X" title="ORCID">ORCID</a>
+          <a href="https://github.com/xabiercidvidal" title="GitHub">GitHub</a>
+          <a href="https://www.usc.gal/gl/departamento/fisica-particulas/directorio/xabier-cid-vidal-59371" title="USC">USC</a>
+          <a href="https://igfae.usc.es/igfae/persoa/cid-vidal-xabier/159/" title="IGFAE">IGFAE</a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Xabier Cid Vidal</span>
+      <span><span class="en">Last updated November 2026</span><span class="gl">Última actualización: novembro de 2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l, save) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
+    });
+    if (save) { try { localStorage.setItem('xcv-lang', l); } catch (e) {} }
+  }
+  var lang = '';
+  try { lang = localStorage.getItem('xcv-lang') || ''; } catch (e) { lang = ''; }
+  if (lang !== 'en' && lang !== 'gl') lang = /^gl\b/i.test(navigator.language || '') ? 'gl' : 'en';
+  setLang(lang, false);
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
+  });
+
+  // E-mail addresses are never in the page: they are stored reversed and only
+  // assembled when a visitor clicks "Show e-mail" (bots almost never click).
+  function rev(t) { return t.split('').reverse().join(''); }
+  document.querySelectorAll('button.mail').forEach(function (m) {
+    m.addEventListener('click', function () {
+      var addr = rev(m.getAttribute('data-u')) + '@' + rev(m.getAttribute('data-d'));
+      var a = document.createElement('a'); a.href = 'mailto:' + addr; a.textContent = addr;
+      m.replaceWith(a); a.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>
