@@ -191,6 +191,13 @@ h3.sub { font-size: 1.25rem; font-weight: 400; letter-spacing: 0.06em; text-tran
 .alumni .d { display: block; font-size: 0.92rem; color: var(--muted); }
 
 .band.white { background: var(--paper); }
+#applets { padding-bottom: calc(clamp(48px, 7vw, 84px) + 5vw); }
+.applets { margin-top: 34px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.applets a { display: grid; align-content: start; gap: 8px; height: 100%; padding: 20px 18px 22px; background: var(--dark); color: #fff; text-decoration: none; transition: background .2s; }
+.applets a:hover { background: var(--t1); }
+.applets svg { width: 100%; max-width: 150px; height: auto; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+.applets b { font-size: 1.14rem; font-weight: 500; line-height: 1.3; }
+.applets .d { font-size: 0.9rem; line-height: 1.45; color: #b4c3cf; }
 .timeline li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid #e3e3e3; }
 .timeline li:first-child { border-top: 0; }
 .timeline .y { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.95rem; padding-top: 1px; }
@@ -233,6 +240,19 @@ footer .copy { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a3d4
   .about .info { padding-top: clamp(36px, 5vw, 60px); }
   .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .applets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .applets li:first-child { grid-column: span 2; }
+}
+@media (min-width: 861px) and (max-width: 1040px) {
+  .topbar .wrap { gap: 16px; }
+  .topbar nav { gap: 12px; }
+  .topbar nav a { font-size: 0.8rem; }
+}
+@media (min-width: 721px) and (max-width: 860px) {
+  html { scroll-padding-top: 100px; }
+  .topbar .wrap { height: auto; flex-wrap: wrap; row-gap: 6px; padding-block: 10px; }
+  .topbar nav { order: 3; width: 100%; margin-left: 0; }
+  .lang { margin-left: auto; }
 }
 @media (max-width: 720px) {
   html { scroll-padding-top: 100px; }
@@ -255,6 +275,7 @@ footer .copy { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a3d4
       <a href="#research"><span class="en">Research</span><span class="gl">Investigación</span></a>
       <a href="#publications"><span class="en">Publications</span><span class="gl">Publicacións</span></a>
       <a href="#teaching"><span class="en">Teaching</span><span class="gl">Docencia</span></a>
+      <a href="#applets">Applets</a>
       <a href="#media"><span class="en">Media</span><span class="gl">Medios</span></a>
       <a href="#cv">CV</a>
       <a href="#contact"><span class="en">Contact</span><span class="gl">Contacto</span></a>
@@ -491,6 +512,32 @@ footer .copy { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a3d4
     <h3 class="sub"><span class="en">Outreach</span><span class="gl">Divulgación</span></h3>
     <p class="en" style="max-width:80ch">Talks in secondary schools and for teachers, including an invited plenary at the XXXVIII ENCIGA congress of Galician science teachers (2024); the “Partículas de larga vida” video, which I narrated and co-wrote; a dissemination web page (<a href="http://www.lhc-closer.es">lhc-closer.es</a>); more than 15 outreach articles in Phys. Educ. and The Physics Teacher. Former LHCb visit guide, IGFAE outreach convener and coordinator of the CERN Master Classes at USC.</p>
     <p class="gl" style="max-width:80ch">Charlas en centros de secundaria e para profesorado, entre elas un plenario invitado no XXXVIII congreso ENCIGA do profesorado galego de ciencias (2024); o vídeo «Partículas de larga vida», que narrei e coescribín; unha páxina web de divulgación (<a href="http://www.lhc-closer.es">lhc-closer.es</a>); e máis de 15 artigos de divulgación en Phys. Educ. e The Physics Teacher. Fun guía de visitas a LHCb, coordinador de divulgación do IGFAE e coordinador das CERN Master Classes na USC.</p>
+  </div>
+</section>
+
+<!-- APPLETS -->
+<section class="band white" id="applets" aria-labelledby="applets-h">
+  <div class="wrap">
+    <h2 class="band-title" id="applets-h"><span class="en">What would new physics look like?</span><span class="gl">Que aspecto tería a nova física?</span></h2>
+    <p class="lead en">Interactive applets on signals that new particles could leave at the LHC. Change their properties, watch the collision in 3D and see what the detector would record.</p>
+    <p class="lead gl">Applets interactivos sobre sinais que poderían deixar partículas novas no LHC. Cambia as súas propiedades, mira a colisión en 3D e descobre que rexistraría o detector.</p>
+    <ul class="applets">
+      <li><a href="/applets/#dark-photon">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#8fa6b6" d="M4 48H116"/><path stroke="#5fb4da" d="M6 18C22 30 36 34 52 36M70 38C86 40 100 41 114 42"/><path stroke="#ef7f56" d="M52 36C57 34 58 8 61 8S65 36 70 38"/></svg>
+        <b><span class="en">Dark photons</span><span class="gl">Fotóns escuros</span></b><span class="d en">A narrow peak in pairs of muons, at LHCb</span><span class="d gl">Un pico estreito en pares de muóns, en LHCb</span></a></li>
+      <li><a href="/applets/#alp-diphoton">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#ef7f56" d="M6 30H50"/><path stroke="#e3b04a" d="M50 30q4-8 8-3t8-3 8-3 8-3 8-3 8-3 8-3M50 30q4 8 8 3t8 3 8 3 8 3 8 3 8 3 8 3"/></svg>
+        <b><span class="en">Axion-like particles</span><span class="gl">Partículas tipo axión</span></b><span class="d en">A particle that turns into two photons, at LHCb</span><span class="d gl">Unha partícula que se converte en dous fotóns, en LHCb</span></a></li>
+      <li><a href="/applets/#multimuon">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#8fa6b6" d="M6 30H34"/><path stroke="#a98be0" d="M34 30L66 18M34 30L66 42"/><path stroke="#5fb4da" d="M66 18L114 4M66 18L114 22M66 42L114 38M66 42L114 56"/></svg>
+        <b><span class="en">B mesons to many muons</span><span class="gl">Mesóns B a moitos muóns</span></b><span class="d en">Decays into four or six muons, at LHCb</span><span class="d gl">Desintegracións en catro ou seis muóns, en LHCb</span></a></li>
+      <li><a href="/applets/#svj-photon">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#5fb4da" d="M10 30L110 12M10 30L112 40"/><path stroke="#a98be0" stroke-dasharray="4 5" d="M10 30L104 3M10 30L108 52M10 30L114 26"/><path stroke="#e3b04a" d="M10 30L108 33"/></svg>
+        <b><span class="en">Semi-visible jets</span><span class="gl">Jets semivisibles</span></b><span class="d en">Sprays of particles, partly dark, with photons inside</span><span class="d gl">Chorros de partículas, en parte escuros, con fotóns dentro</span></a></li>
+      <li><a href="/applets/#quirks">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#ef7f56" d="M6 30C14 6 26 6 34 30S54 54 62 30 82 6 90 30 106 50 112 40"/><path stroke="#ef7f56" d="M6 30C14 54 26 54 34 30S54 6 62 30 82 54 90 30 106 10 112 20"/><path stroke="#8fa6b6" stroke-width="1.2" d="M112 20V40"/><circle cx="112" cy="20" r="3" fill="#ef7f56" stroke="none"/><circle cx="112" cy="40" r="3" fill="#ef7f56" stroke="none"/></svg>
+        <b><span class="en">Quirks</span><span class="gl">Quirks</span></b><span class="d en">Two particles tied by a string that never breaks, in CMS</span><span class="d gl">Dúas partículas unidas por unha corda que nunca rompe, en CMS</span></a></li>
+    </ul>
   </div>
 </section>
 
