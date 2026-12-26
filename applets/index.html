@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSM signature applets · Xabier Cid Vidal</title>
+<meta name="description" content="Interactive applets on signatures of physics beyond the Standard Model at the LHC: dark photons, axion-like particles, multimuon B decays, semi-visible jets with photons and quirks.">
+<link rel="canonical" href="https://xabiercidvidal.gal/applets/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="applets.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="/">Xabier Cid Vidal</a>
+  <a class="back" href="/"><span class="en">Homepage</span><span class="gl">Inicio</span></a>
+  <div class="lang" role="group" aria-label="Language / Lingua">
+    <button type="button" data-set="gl" aria-pressed="false">GL</button><button type="button" data-set="en" aria-pressed="true">EN</button>
+  </div>
+</div></header>
+<section class="head"><div class="wrap">
+  <h1><span class="en">What would new physics look like?</span><span class="gl">Que aspecto tería a nova física?</span></h1>
+  <p class="lead"><span class="en">Simplified, interactive models of how physics beyond the Standard Model could show up at the LHC. Move the sliders and see what the detector would see.</span><span class="gl">Modelos simplificados e interactivos de como podería aparecer no LHC a física máis alá do Modelo Estándar. Move os controis e mira o que vería o detector.</span></p>
+  <nav class="tabs" id="tabs" aria-label="Applets"></nav>
+</div></section>
+<main id="app"></main>
+<footer><div class="wrap"><span class="en">Simplified models for teaching and outreach. They are not official results of any collaboration.</span><span class="gl">Modelos simplificados para docencia e divulgación. Non son resultados oficiais de ningunha colaboración.</span></div></footer>
+<script src="core.js"></script>
+<!-- one file per applet; to add one, write the file and add a line here -->
+<script src="dark-photon.js"></script>
+<script src="alp-diphoton.js"></script>
+<script src="multimuon.js"></script>
+<script src="svj-photon.js"></script>
+<script src="quirk-core.js"></script>
+<script src="quirks.js"></script>
+<script>Applets.start();</script>
+</body>
+</html>
