@@ -194,7 +194,7 @@ h3.sub { font-size: 1.25rem; font-weight: 400; letter-spacing: 0.06em; text-tran
 
 .band.white { background: var(--paper); }
 #applets { padding-bottom: calc(clamp(48px, 7vw, 84px) + 5vw); }
-.applets { margin-top: 34px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.applets { margin-top: 34px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .applets a { display: grid; align-content: start; gap: 8px; height: 100%; padding: 20px 18px 22px; background: var(--dark); color: #fff; text-decoration: none; transition: background .2s; }
 .applets a:hover { background: var(--t1); }
 .applets svg { width: 100%; max-width: 150px; height: auto; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
@@ -243,7 +243,6 @@ footer .copy { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a3d4
   .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .applets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .applets li:first-child { grid-column: span 2; }
 }
 @media (min-width: 861px) and (max-width: 1040px) {
   .topbar .wrap { gap: 16px; }
@@ -534,9 +533,18 @@ footer .copy { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a3d4
       <li><a href="/applets/#multimuon">
         <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#8fa6b6" d="M6 30H34"/><path stroke="#a98be0" d="M34 30L66 18M34 30L66 42"/><path stroke="#5fb4da" d="M66 18L114 4M66 18L114 22M66 42L114 38M66 42L114 56"/></svg>
         <b><span class="en">B mesons to many muons</span><span class="gl">Mesóns B a moitos muóns</span></b><span class="d en">Decays into four or six muons, at LHCb</span><span class="d gl">Desintegracións en catro ou seis muóns, en LHCb</span></a></li>
+      <li><a href="/applets/#dark-baryon">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#b98d4f" d="M8 38L52 30"/><path stroke="#e3b04a" d="M8 38L112 6"/><path stroke="#5fb4da" d="M52 30L114 26M52 30L112 54"/><path stroke="#a98be0" stroke-dasharray="4 5" d="M52 30L114 40"/></svg>
+        <b><span class="en">Dark baryons</span><span class="gl">Barións escuros</span></b><span class="d en">Weighing a particle that cannot be seen, at LHCb</span><span class="d gl">Pesar unha partícula que non se ve, en LHCb</span></a></li>
+      <li><a href="/applets/#displaced-kaons">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#a98be0" stroke-dasharray="4 5" d="M56 32L86 20M56 32L30 42"/><path stroke="#ef7f56" d="M86 20L114 4M86 20L116 13M30 42L4 48M30 42L6 57"/></svg>
+        <b><span class="en">Long-lived scalars</span><span class="gl">Escalares de vida longa</span></b><span class="d en">Pairs of kaons born away from the collision, at LHCb</span><span class="d gl">Pares de kaóns que nacen lonxe da colisión, en LHCb</span></a></li>
       <li><a href="/applets/#svj-photon">
         <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#5fb4da" d="M10 30L110 12M10 30L112 40"/><path stroke="#a98be0" stroke-dasharray="4 5" d="M10 30L104 3M10 30L108 52M10 30L114 26"/><path stroke="#e3b04a" d="M10 30L108 33"/></svg>
         <b><span class="en">Semi-visible jets</span><span class="gl">Jets semivisibles</span></b><span class="d en">Sprays of particles, partly dark, with photons inside</span><span class="d gl">Chorros de partículas, en parte escuros, con fotóns dentro</span></a></li>
+      <li><a href="/applets/#top-alp">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#5fb4da" d="M34 40L6 20M34 40L4 34M34 40L10 56M34 40L46 58M34 40L58 56"/><path stroke="#ef7f56" stroke-dasharray="4 5" d="M34 40L76 22"/><path stroke="#ef7f56" d="M76 22C92 14 104 10 114 2M76 22C92 16 106 18 116 24"/></svg>
+        <b><span class="en">ALPs with top quarks</span><span class="gl">ALPs con quarks top</span></b><span class="d en">An electron and a positron far from the collision</span><span class="d gl">Un electrón e un positrón lonxe da colisión</span></a></li>
       <li><a href="/applets/#quirks">
         <svg viewBox="0 0 120 60" aria-hidden="true"><path stroke="#ef7f56" d="M6 30C14 6 26 6 34 30S54 54 62 30 82 6 90 30 106 50 112 40"/><path stroke="#ef7f56" d="M6 30C14 54 26 54 34 30S54 6 62 30 82 54 90 30 106 10 112 20"/><path stroke="#8fa6b6" stroke-width="1.2" d="M112 20V40"/><circle cx="112" cy="20" r="3" fill="#ef7f56" stroke="none"/><circle cx="112" cy="40" r="3" fill="#ef7f56" stroke="none"/></svg>
         <b><span class="en">Quirks</span><span class="gl">Quirks</span></b><span class="d en">Two particles tied by a string that never breaks, in CMS</span><span class="d gl">Dúas partículas unidas por unha corda que nunca rompe, en CMS</span></a></li>
