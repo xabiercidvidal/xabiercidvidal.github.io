@@ -735,10 +735,12 @@ footer .copy { margin-top: 36px; padding-top: 18px; border-top: 1px solid #3a3d4
     });
     if (save) { try { localStorage.setItem('xcv-lang', l); } catch (e) {} }
   }
-  var lang = '';
-  try { lang = localStorage.getItem('xcv-lang') || ''; } catch (e) { lang = ''; }
+  // Language: ?lang= in the address, then the saved choice, then the browser.
+  var lang = new URLSearchParams(location.search).get('lang');
+  var inAddress = lang === 'en' || lang === 'gl';
+  if (!inAddress) { try { lang = localStorage.getItem('xcv-lang') || ''; } catch (e) { lang = ''; } }
   if (lang !== 'en' && lang !== 'gl') lang = /^gl\b/i.test(navigator.language || '') ? 'gl' : 'en';
-  setLang(lang, false);
+  setLang(lang, inAddress);
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
   });
