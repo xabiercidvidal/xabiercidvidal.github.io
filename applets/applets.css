@@ -104,6 +104,8 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 24px; background: var
 .tip { position: absolute; z-index: 3; pointer-events: none; background: var(--dark); color: #fff; padding: 7px 10px; font-size: .88rem; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -100%); }
 .tip[hidden] { display: none; }
 
+.intro .work { margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--t5); font-size: .98rem; }
+.intro .work b { font-weight: 500; }
 .about { background: var(--stone); padding: clamp(28px, 4vw, 48px) 0; }
 .about .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 56px; }
 .about h3 { font-size: 1.35rem; font-weight: 400; margin-bottom: 10px; }

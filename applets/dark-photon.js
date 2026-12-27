@@ -297,6 +297,7 @@
         { label: T('Background B', 'Fondo B'), value: skip ? '–' : A.sig(m.B, 3), note: skip || T('candidates within ±2σ', 'candidatos en ±2σ') },
         { label: 'S/√B', value: skip ? '–' : count(m.z), note: skip || T('prompt search only', 'só a busca inmediata'), hot: true }];
     },
+    work: { en: 'I was one of the contact authors of the LHCb search with the full Run 2 data.', gl: 'fun un dos autores de contacto da procura de LHCb con todos os datos do Run 2.' },
     panels: [
       { title: T('What the search sees: the mass of the muon pair', 'O que ve a busca: a masa do par de muóns'), span: 'full',
         caption: T('Zoom around the dark photon mass, in bins of half the mass resolution. The vertical axis of the upper plot does not always start at zero, so check its numbers. The lower plot subtracts the expected background.', 'Ampliación arredor da masa do fotón escuro, en intervalos de media resolución en masa. O eixo vertical da gráfica de arriba non sempre empeza en cero: fíxate nos números. A de abaixo resta o fondo esperado.'),

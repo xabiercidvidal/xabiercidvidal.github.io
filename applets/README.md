@@ -8,6 +8,7 @@ Applets.register({
   id: 'my-applet',                       // used in the address: /applets/#my-applet?mass=5
   tab: {en, gl}, tag: {en, gl},          // short name (2-4 words) and one short line under it (e.g. "LHCb · dimuon resonance")
   title: {en, gl}, blurb: {en, gl},      // heading and 1-2 sentences for a curious non-expert
+  work: {en, gl},                        // optional: one line on Xabi's papers on the topic
   presets: [{label:{en,gl}, set:{mass:5}}],       // 3-4 instructive starting points
   params: [
     {id:'mass', label:{en,gl}, unit:'GeV', min, max, value, log:true, step, digits:3, fmt:(v,state)=>'…', hint:{en,gl}, when:state=>true},

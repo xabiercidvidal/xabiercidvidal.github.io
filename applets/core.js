@@ -234,7 +234,7 @@
     if (d.constrain) d.constrain(state);
     document.querySelectorAll('#tabs a').forEach(a => a.getAttribute('href') === '#' + d.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const app = document.getElementById('app'); app.replaceChildren();
-    const sec = $(`<section class="applet"><div class="wrap"><div class="intro"><h2>${both(d.title)}</h2><p>${both(d.blurb)}</p></div><div class="stage"><div class="lead-area"></div><div class="rest-area"></div></div></div></section>`);
+    const sec = $(`<section class="applet"><div class="wrap"><div class="intro"><h2>${both(d.title)}</h2><p>${both(d.blurb)}</p>${d.work ? `<p class="work"><b>${both({ en: 'My work on this:', gl: 'O meu traballo nisto:' })}</b> ${both(d.work)}</p>` : ''}</div><div class="stage"><div class="lead-area"></div><div class="rest-area"></div></div></div></section>`);
     const lead = sec.querySelector('.lead-area'), rest = sec.querySelector('.rest-area'); lead.after(buildControls(d));
     d.panels.forEach((p, i) => { const f = $(`<section class="panel ${p.span === 'half' ? '' : 'full'}" data-i="${i}"><h3>${both(p.title)}</h3>${p.caption ? `<p class="cap">${both(p.caption)}</p>` : ''}<ul class="key"></ul><div class="canvas"></div></section>`); (i ? rest : lead).append(f); });
     lead.append($('<dl class="readouts" aria-live="polite"></dl>')); app.append(sec);
