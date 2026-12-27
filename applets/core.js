@@ -253,7 +253,8 @@
   function draw() { if (!raf) raf = requestAnimationFrame(paint); }
   function setLang(l) { A.lang = l; const h = document.documentElement; h.dataset.lang = l; h.lang = l; document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l)); try { localStorage.setItem('xcv-lang', l); } catch (e) { /* storage off */ } if (cur) draw(); }
   A.start = () => {
-    let l = null; try { l = localStorage.getItem('xcv-lang'); } catch (e) { /* storage off */ }
+    let l = new URLSearchParams(location.search).get('lang'); // ?lang= in the address, then the saved choice, then the browser
+    if (l !== 'en' && l !== 'gl') { l = null; try { l = localStorage.getItem('xcv-lang'); } catch (e) { /* storage off */ } }
     if (l !== 'en' && l !== 'gl') l = (navigator.language || '').toLowerCase().startsWith('gl') ? 'gl' : 'en';
     document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.set));
     document.getElementById('tabs').innerHTML = A.list.map(d => `<a href="#${d.id}"><b>${both(d.tab || d.title)}</b><span class="x">${both(d.tag)}</span></a>`).join('');
