@@ -144,7 +144,7 @@
     const up = Math.max(...dif.map((d, i) => d + er[i]), ...z.s.map((s, i) => s + 1.5 * sd[i]), 2.6 * Math.max(...sd)), dn = Math.min(...dif.map((d, i) => d - er[i]), -2.2 * Math.max(...sd));
     const q = A.plot(h2, { height: two ? H : 270, pad: { l: 70 }, label: { en: 'Candidates minus background around the ALP mass', gl: 'Candidatos menos fondo arredor da masa da ALP' },
       x: { min: z.e[0], max: z.e[n], label: 'm_{γγ} (GeV)' },
-      y: { min: dn * 1.05, max: up * 1.16, label: A.t({ en: 'Excess per ', gl: 'Exceso por cada ' }) + A.num(z.w * 1000, 0) + ' MeV' } });
+      y: { min: dn * 1.2, max: up * 1.16, label: A.t({ en: 'Excess per ', gl: 'Exceso por cada ' }) + A.num(z.w * 1000, 0) + ' MeV' } });
     q.area(z.b.map((_, i) => [i === 0 ? z.e[0] : i === n - 1 ? z.e[n] : mid(i), sd[i]]), C.bkg, { opacity: 0.28, base: z.b.map((_, i) => [i === 0 ? z.e[0] : i === n - 1 ? z.e[n] : mid(i), -sd[i]]) });
     q.hline(0, { dash: null, width: 1 });
     const smooth = A.lin(z.e[0], z.e[n], 120).map(x => [x, md.nSig * z.w * A.normPdf(x, st.mass, md.sig)]);

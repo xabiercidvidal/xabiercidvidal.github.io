@@ -106,7 +106,7 @@
 
   /* ---------- text helpers ---------- */
   const len = cm => { const m = cm / 100; return m < 1 ? (m < 1e-3 ? A.sig(m * 1e6, 2) + '\u00a0µm' : m < 0.01 ? A.sig(m * 1e3, 2) + '\u00a0mm' : A.sig(m * 100, 2) + '\u00a0cm') : m < 1000 ? A.sig(m, 2) + '\u00a0m' : A.sig(m / 1000, 2) + '\u00a0km'; };
-  const ct = v => A.si(v / 1000, 'm', 3), gev = v => A.sig(v, 3) + ' GeV', pb = v => A.sig(v, 2) + ' pb', cnt = v => v >= 1000 ? A.num(+v.toPrecision(2), 0) : A.sig(v, 2);
+  const ct = v => v < 1 ? A.sig(v, 3) + ' mm' : A.si(v / 1000, 'm', 3), gev = v => A.sig(v, 3) + ' GeV', pb = v => A.sig(v, 2) + ' pb', cnt = v => v >= 1000 ? A.num(+v.toPrecision(2), 0) : A.sig(v, 2);
 
   /* ---------- lead panel ---------- */
   const ZV = 300, RV = 312, HALF = 315, TEND = 14.5, BCOL = '#c99a5b', PH = [0.3, 5.6, 6.1, 8, 9.6], S_END = PH[4];
@@ -232,11 +232,12 @@
   }
   function drawFlight(host, st, m) {
     const sig = m.f.shape.map((x, i) => x * m.S / (LXY[i + 1] - LXY[i])), Y0 = 1e-3;
-    const P = A.plot(host, { height: 320, x: { min: LMIN, max: LMAX, log: true, ticks: [1, 10, 100], label: T('Distance from the beam line l_{xy} (mm)', 'Distancia á liña do feixe l_{xy} (mm)') }, y: { min: Y0, max: 1e5, log: true, ticks: [1e-2, 1, 100, 1e4], label: T('Events per mm', 'Sucesos por mm') }, label: T('Signal and background against the distance from the beam line', 'Sinal e fondo fronte á distancia á liña do feixe') });
+    const P = A.plot(host, { height: 320, x: { min: LMIN, max: 2000, log: true, ticks: [1, 10, 100, 1000], label: T('Distance from the beam line l_{xy} (mm)', 'Distancia á liña do feixe l_{xy} (mm)') }, y: { min: Y0, max: 1e5, log: true, ticks: [1e-2, 1, 100, 1e4], label: T('Events per mm', 'Sucesos por mm') }, label: T('Signal and background against the distance from the beam line', 'Sinal e fondo fronte á distancia á liña do feixe') });
+    P.vband(LMAX, 2000, C.stone).vline(LMAX, { color: C.muted, dash: '4 4' }); // the study stops at 0.8 m
     P.hist([...BKG.map(b => b[0]), LMAX], BKG.map(b => b[2] * m.scale), C.bkg, { opacity: 0.45 }).hist(LXY, sig, C.signal, { opacity: 0.8 });
     const seenS = Math.max(...sig) > Y0; if (!seenS) P.text(20, 0.01, T('signal too small to show', 'sinal demasiado pequeno'), { anchor: 'middle' });
     P.text(0.62, 9000 * m.scale, T('b and c hadrons', 'hadróns b e c'), { dy: -9 }).text(760, 3.2 * m.scale, P.W < 330 ? T('strange', 'estraños') : T('strange hadrons', 'hadróns estraños'), { anchor: 'end', dy: -28 });
-    P.stamp(T('Simulated signal', 'Sinal simulado')).hover(x => { const b = BKG.find(b => x >= b[0] && x < b[1]) || BKG[6], i = A.clamp(LXY.findIndex(e => e > x) - 1, 0, sig.length - 1); return [`${A.sig(x, 2)} mm`, `${A.t(T('signal', 'sinal'))}: ${A.sig(sig[i], 2)} / mm`, `${A.t(T('background', 'fondo'))}: ${A.sig(b[2] * m.scale, 2)} / mm`]; });
+    P.text(LMAX, null, T('Simulated signal', 'Sinal simulado'), { anchor: 'end', dx: -6, py: P.pad.t + 14, color: C.muted, size: 13 }).hover(x => { if (x > LMAX) return [`${A.sig(x, 2)} mm`, A.t(T('outside the search', 'fóra da procura'))]; const b = BKG.find(b => x >= b[0] && x < b[1]) || BKG[6], i = A.clamp(LXY.findIndex(e => e > x) - 1, 0, sig.length - 1); return [`${A.sig(x, 2)} mm`, `${A.t(T('signal', 'sinal'))}: ${A.sig(sig[i], 2)} / mm`, `${A.t(T('background', 'fondo'))}: ${A.sig(b[2] * m.scale, 2)} / mm`]; });
   }
   /* limit on a fine grid, once: contours and reachable region */
   const GX = [...new Set([...A.geo(MASS[0], MASS[9], 90), ...MASS])].sort((a, b) => a - b), GY = A.geo(CTAU[0], CTAU[4], 80), GRID = GX.map(x => GY.map(y => Math.log(limAt(x, y))));
@@ -277,8 +278,8 @@
     ],
     params: [
       { id: 'mass', label: T('ALP mass m_{a}', 'Masa da ALP m_{a}'), min: 0.017, max: 10, value: 0.1, log: true, fmt: gev, hint: T('Below 0.211 GeV it is too light to give two muons.', 'Por debaixo de 0,211 GeV é demasiado lixeira para dar dous muóns.') },
-      { id: 'ctau', label: T('Decay length cτ', 'Vida media, cτ'), min: 0.1, max: 1000, value: 1, log: true, fmt: ct, hint: T('Mean lifetime times the speed of light. The real flight is much longer, because the ALP is fast.', 'Vida media pola velocidade da luz. O voo real é moito máis longo, porque a ALP vai moi rápido.') },
-      { id: 'xs', label: T('Production rate σ×B', 'Taxa de produción σ×B'), min: 1e-3, max: 0.1, value: 0.01, log: true, fmt: pb, hint: T('Cross section for a top pair with an ALP, times the share of ALPs that give e^{+}e^{−}.', 'Sección eficaz para un par de tops cunha ALP, pola fracción de ALPs que dan e^{+}e^{−}.') },
+      { id: 'ctau', label: T('Decay length cτ', 'Vida media, cτ'), min: 0.1, max: 1000, value: 0.2, log: true, fmt: ct, hint: T('Mean lifetime times the speed of light. The real flight is much longer, because the ALP is fast.', 'Vida media pola velocidade da luz. O voo real é moito máis longo, porque a ALP vai moi rápido.') },
+      { id: 'xs', label: T('Production rate σ×B', 'Taxa de produción σ×B'), min: 1e-3, max: 0.1, value: 0.03, log: true, fmt: pb, hint: T('Cross section for a top pair with an ALP, times the share of ALPs that give e^{+}e^{−}.', 'Sección eficaz para un par de tops cunha ALP, pola fracción de ALPs que dan e^{+}e^{−}.') },
       { id: 'lumi', type: 'choice', label: T('Amount of data', 'Cantidade de datos'), value: '500', options: [{ value: '150', label: '150 fb^{−1}' }, { value: '500', label: '500 fb^{−1}' }] }
     ],
     compute,
@@ -300,8 +301,8 @@
       { title: T('Almost parallel electrons', 'Electróns case paralelos'), span: 'half',
         caption: T('A light and energetic ALP gives a very narrow pair. The dashed line is the width of one crystal of the CMS calorimeter, 0.0174.', 'Unha ALP lixeira e con moita enerxía dá un par moi pechado. A liña descontinua é o ancho dun cristal do calorímetro de CMS, 0,0174.'), draw: drawAngle },
       { title: T('Far from the beam there is little background', 'Lonxe do feixe hai pouco fondo'), span: 'half',
-        caption: T('Known particles in top quark events also give electron pairs, but most of them are born close to the collision.', 'As partículas coñecidas dos sucesos con quarks top tamén dan pares de electróns, pero a maioría nacen preto da colisión.'),
-        key: [{ color: C.signal, label: T('ALP signal', 'Sinal da ALP') }, { color: '#a1cfe3', label: T('Top pair background, from the paper', 'Fondo de pares de tops, do artigo') }], draw: drawFlight },
+        caption: T('Known particles in top quark events also give electron pairs, but most of them are born close to the collision. The study looks up to 0.8 m; an ALP that flies farther is lost.', 'As partículas coñecidas dos sucesos con quarks top tamén dan pares de electróns, pero a maioría nacen preto da colisión. O estudo mira ata 0,8 m; unha ALP que voe máis lonxe pérdese.'),
+        key: [{ color: C.signal, label: T('ALP signal', 'Sinal da ALP') }, { color: '#a1cfe3', label: T('Top pair background, from the paper', 'Fondo de pares de tops, do artigo') }, { color: C.stone, label: T('Outside the search', 'Fóra da procura') }], draw: drawFlight },
       { title: T('What the study could reach', 'Ata onde podería chegar o estudo'),
         caption: T('Each line joins the points with the same expected limit on σ×B. Left of the dashed line the ALP cannot decay to two muons, so it has to be sought with electrons. Click to move the point.', 'Cada liña une os puntos co mesmo límite esperado para σ×B. Á esquerda da liña descontinua a ALP non se pode desintegrar en dous muóns, e hai que buscala con electróns. Preme para mover o punto.'),
         key: [{ color: '#edcfc6', label: T('Within reach for your σ×B', 'Ao alcance co teu σ×B') }, { color: C.ink, type: 'line', label: T('Expected limit, 95% CL', 'Límite esperado, 95% CL') }, { color: '#c9d1d6', label: T('Masses removed', 'Masas excluídas do estudo') }, { color: C.bkg, type: 'dash', label: T('Twice the muon mass', 'Dobre da masa do muón') }, { color: C.signal, type: 'dot', label: T('Your point', 'O teu punto') }], draw: drawMap }
